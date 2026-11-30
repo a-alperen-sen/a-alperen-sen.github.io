@@ -25,5 +25,5 @@ python3 -m http.server -d . 8000   # http://localhost:8000
 - Contact: which email to show, a CV PDF, LinkedIn.
 - A photo of me?
 - Publish the code of mlp-universality, bifibration and origami, then link it.
-- Origami: credit the designers of each model.
+- Origami: more models (models.md lists dragonfly, flying snail, scorpion, seal, GitHub cat).
 - The bachelor thesis, once the topic is settled.
