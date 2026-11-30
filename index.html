@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A. Alperen Sen</title>
+  <meta name="description" content="A. Alperen Sen: mathematics and computer science student at École polytechnique.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <a class="name" href="./">A. Alperen Sen</a>
+    <nav>
+      <a href="./" aria-current="page">Home</a>
+      <a href="origami.html">Origami</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>A. Alperen Sen</h1>
+    <p class="lede">
+      I study mathematics and computer science in the Bachelor of Science
+      program at École polytechnique. I am interested in formal methods,
+      the science of deep learning, and AI safety.
+    </p>
+    <p class="links">
+      <a href="https://github.com/a-alperen-sen">GitHub</a>
+      <!-- TODO: email, CV (PDF), LinkedIn? -->
+    </p>
+
+    <h2>Research</h2>
+
+    <div class="entry">
+      <h3>Formalizing free bifibrations in Lean&nbsp;4</h3>
+      <div class="meta">LIX (Partout team), École polytechnique · supervised by Noam Zeilberger</div>
+      <p>
+        A Lean&nbsp;4 formalization of the sequent calculus from
+        <a href="https://arxiv.org/abs/2511.07314"><i>The free bifibration on a functor</i></a>
+        (Clarke, Scherer, Zeilberger), through interpretation respecting permutation
+        equivalence and cut admissibility. The paper's focusing prover is ported to
+        Lean and made typed: every proof it finds is a derivation checked against the
+        calculus, so the counts it produces are counts of verified derivations.
+      </p>
+    </div>
+
+    <div class="entry">
+      <h3>Universality of MLPs through grokking on modular addition</h3>
+      <div class="meta">Independent project</div>
+      <p>
+        Do independently trained networks converge on the same internal solution?
+        I trained MLPs of five widths on addition mod 67 and tracked functional
+        agreement, CKA, permutation-aligned weight distance and linear-mode-connectivity
+        barriers across the grokking transition. After grokking the networks compute
+        essentially the same function, yet their hidden representations differ
+        (CKA&nbsp;≈&nbsp;0.2) and they sit in distinct basins, at every width.
+      </p>
+    </div>
+
+    <div class="entry">
+      <h3>Maximal strains on an origami base</h3>
+      <div class="meta">Pioneer Academics, 2022</div>
+      <p>
+        A model of the physics of folding a sheet, used to find the maximal strain
+        a crease pattern puts on the paper, and so to decide whether a given sheet
+        material can carry a given model.
+      </p>
+      <p class="links"><a href="assets/maximal-strains-origami-base.pdf">Paper (PDF)</a></p>
+    </div>
+
+    <h2>Projects</h2>
+
+    <div class="entry">
+      <h3>Origami workbench</h3>
+      <div class="meta">TypeScript · in progress</div>
+      <p>
+        A crease pattern editor that checks the Maekawa and Kawasaki conditions live,
+        computes the flat-folded state with a valid layer order, and imports and
+        exports FOLD files. Next: shaping folds, and tutorial diagrams generated
+        from them.
+      </p>
+    </div>
+
+    <div class="entry">
+      <h3>Lambek calculus</h3>
+      <div class="meta">Haskell</div>
+      <p>A small natural-language interface built on the Lambek calculus.</p>
+      <p class="links"><a href="https://github.com/a-alperen-sen/lambek-calculus">Code</a></p>
+    </div>
+
+    <div class="entry">
+      <h3>en-passant</h3>
+      <div class="meta">C++ · team project</div>
+      <p>A UCI chess engine with alpha-beta search, written in a team of four.</p>
+    </div>
+
+    <div class="entry">
+      <h3>Toroidal tic-tac-toe</h3>
+      <div class="meta">C, Python</div>
+      <p>
+        4×4 tic-tac-toe on the torus (ℤ/4ℤ)², where lines wrap around, solved by
+        minimax: the first player has a forced win. Comes with a playable optimal
+        opponent.
+      </p>
+    </div>
+
+    <div class="entry">
+      <h3>Kalda's physics handouts in Turkish</h3>
+      <div class="meta">Translation</div>
+      <p>
+        Turkish translations of Jaan Kalda's olympiad handouts on kinematics,
+        mechanics and thermodynamics.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site">
+    Elsewhere on this site: <a href="origami.html">origami I have folded</a>.
+  </footer>
+</body>
+</html>
