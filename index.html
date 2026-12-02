@@ -20,45 +20,61 @@
     <h1>A. Alperen Sen</h1>
     <p class="lede">
       I study mathematics and computer science in the Bachelor of Science
-      program at École polytechnique. I am interested in formal methods,
-      the science of deep learning, and AI safety.
+      program at École polytechnique (2024–2027). I am interested in formal
+      methods, the science of deep learning, and AI safety.
     </p>
     <p class="links">
+      <a href="mailto:a.alperen.sen@gmail.com">a.alperen.sen@gmail.com</a>
       <a href="https://github.com/a-alperen-sen">GitHub</a>
-      <!-- TODO: email, CV (PDF), LinkedIn? -->
+      <a href="assets/cv.pdf">CV (PDF)</a>
     </p>
 
     <h2>Research</h2>
 
     <div class="entry">
-      <h3>Formalizing free bifibrations in Lean&nbsp;4</h3>
-      <div class="meta">LIX (Partout team), École polytechnique · supervised by Noam Zeilberger</div>
+      <h3>Which parts of the harness matter? Attacks on multi-agent LLM systems</h3>
+      <div class="meta">Bachelor thesis, 2027 · ORAILIX, LIX, École polytechnique · supervised by Martin Gubri</div>
       <p>
-        A Lean&nbsp;4 formalization of the sequent calculus from
-        <a href="https://arxiv.org/abs/2511.07314"><i>The free bifibration on a functor</i></a>
-        (Clarke, Scherer, Zeilberger), through interpretation respecting permutation
-        equivalence and cut admissibility. The paper's focusing prover is ported to
-        Lean and made typed: every proof it finds is a derivation checked against the
-        calculus, so the counts it produces are counts of verified derivations.
+        I will add TAMAS, a benchmark of attacks on multi-agent systems, to the
+        group's MASEval library, then vary one harness component at a time
+        (topology, message visibility, tool calling, error handling) across
+        models, to measure which of them decide how vulnerable a system is.
       </p>
     </div>
 
     <div class="entry">
       <h3>Universality of MLPs through grokking on modular addition</h3>
-      <div class="meta">Independent project</div>
+      <div class="meta">2026 · independent project</div>
       <p>
-        Do independently trained networks converge on the same internal solution?
-        I trained MLPs of five widths on addition mod 67 and tracked functional
-        agreement, CKA, permutation-aligned weight distance and linear-mode-connectivity
-        barriers across the grokking transition. After grokking the networks compute
-        essentially the same function, yet their hidden representations differ
-        (CKA&nbsp;≈&nbsp;0.2) and they sit in distinct basins, at every width.
+        Do networks that differ only in their training sample reach the same
+        internal solution? I trained 8 MLPs at each of five widths (32–8192) on
+        addition mod 67 and tracked functional agreement, linear CKA,
+        permutation-aligned weight distance and the linear-mode-connectivity
+        barrier across the grokking transition. After grokking the networks agree
+        on essentially the whole test set, yet CKA stays near 0.2 and a loss
+        barrier survives optimal permutation alignment, at every width:
+        behavioral sameness without representational sameness.
+      </p>
+    </div>
+
+    <div class="entry">
+      <h3>Formalizing free bifibrations in Lean&nbsp;4</h3>
+      <div class="meta">2026 · Partout, LIX, École polytechnique · supervised by Noam Zeilberger</div>
+      <p>
+        A Lean&nbsp;4 formalization of the sequent calculus from
+        <a href="https://arxiv.org/abs/2511.07314"><i>The free bifibration on a functor</i></a>
+        (Clarke, Scherer, Zeilberger): formulas, derivations and permutation
+        equivalence as indexed inductive types, interpreted into an arbitrary
+        bifibration. The formalization proves that the interpretation respects
+        permutation equivalence, and cut admissibility. The paper's focusing
+        prover is ported to Lean and typed, so every proof it finds is a
+        derivation checked against the calculus.
       </p>
     </div>
 
     <div class="entry">
       <h3>Maximal strains on an origami base</h3>
-      <div class="meta">Pioneer Academics, 2022</div>
+      <div class="meta">2022 · Pioneer Academics · supervised by Frank Peiris, Kenyon College</div>
       <p>
         A model of the physics of folding a sheet, used to find the maximal strain
         a crease pattern puts on the paper, and so to decide whether a given sheet
@@ -70,13 +86,33 @@
     <h2>Projects</h2>
 
     <div class="entry">
+      <h3>Plain-text productivity app</h3>
+      <div class="meta">2026–now · Python, JavaScript</div>
+      <p>
+        A to-do system kept in plain Markdown files (tasks, calendar, journal),
+        with a local web app over them. The files stay the source of truth, so
+        edits made by hand show up live.
+      </p>
+    </div>
+
+    <div class="entry">
       <h3>Origami workbench</h3>
-      <div class="meta">TypeScript · in progress</div>
+      <div class="meta">2026–now · TypeScript</div>
       <p>
         A crease pattern editor that checks the Maekawa and Kawasaki conditions live,
         computes the flat-folded state with a valid layer order, and imports and
         exports FOLD files. Next: shaping folds, and tutorial diagrams generated
         from them.
+      </p>
+    </div>
+
+    <div class="entry">
+      <h3>en-passant</h3>
+      <div class="meta">2025 · C++ · team of four</div>
+      <p>
+        A UCI chess engine. My part: magic-bitboard move generation, alpha-beta
+        search with null-move pruning, transposition tables, and killer and
+        MVV-LVA move ordering.
       </p>
     </div>
 
@@ -88,18 +124,11 @@
     </div>
 
     <div class="entry">
-      <h3>en-passant</h3>
-      <div class="meta">C++ · team project</div>
-      <p>A UCI chess engine with alpha-beta search, written in a team of four.</p>
-    </div>
-
-    <div class="entry">
       <h3>Toroidal tic-tac-toe</h3>
       <div class="meta">C, Python</div>
       <p>
         4×4 tic-tac-toe on the torus (ℤ/4ℤ)², where lines wrap around, solved by
-        minimax: the first player has a forced win. Comes with a playable optimal
-        opponent.
+        minimax: the first player has a forced win.
       </p>
     </div>
 
@@ -111,10 +140,33 @@
         mechanics and thermodynamics.
       </p>
     </div>
+
+    <h2>Honors and programs</h2>
+
+    <div class="entry">
+      <h3>Excellence Scholarship</h3>
+      <div class="meta">2025–now · École polytechnique Foundation</div>
+    </div>
+    <div class="entry">
+      <h3>Research Science Institute (RSI)</h3>
+      <div class="meta">2022 · MIT &amp; Center for Excellence in Education</div>
+    </div>
+    <div class="entry">
+      <h3>Bronze medal, Turkish National Physics Olympiad</h3>
+      <div class="meta">2021</div>
+    </div>
+    <div class="entry">
+      <h3>European Summer Program on Rationality (ESPR)</h3>
+      <div class="meta">2023, 2024 · University of Oxford</div>
+    </div>
+    <div class="entry">
+      <h3>EXP Experimental Summer Workshop</h3>
+      <div class="meta">2025 · Czech Republic · collective intelligence, cyborgism and memetics</div>
+    </div>
   </main>
 
   <footer class="site">
-    Elsewhere on this site: <a href="origami.html">origami I have folded</a>.
+    Elsewhere on this site: <a href="origami.html">origami I have designed</a>.
   </footer>
 </body>
 </html>
