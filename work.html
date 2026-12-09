@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work · A. Alperen Sen</title>
+  <meta name="description" content="Research and projects of A. Alperen Sen: AI safety, the science of deep learning, formal proofs in Lean, origami.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <a class="name" href="./">a-alperen-sen</a>
+    <nav>
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="origami.html">Origami</a>
+      <a href="shelf.html">Shelf</a>
+      <a href="notes.html">Notes</a>
+    </nav>
+  </header>
+
+  <main class="frame">
+    <h1>Work</h1>
+    <p class="lede">
+      I am in the third year of the Bachelor of Science in Mathematics &amp;
+      Computer Science at École polytechnique (2024–2027). My research so far
+      has gone in three directions: what neural networks actually learn,
+      proofs checked by a computer, and, lately, how LLM agents fail under attack.
+    </p>
+    <p class="links">
+      <a href="assets/cv.pdf">CV (PDF)</a>
+      <a href="mailto:a.alperen.sen@gmail.com">a.alperen.sen@gmail.com</a>
+      <a href="https://github.com/a-alperen-sen">GitHub</a>
+    </p>
+
+    <h2>Research</h2>
+
+    <section class="project text-only">
+      <div>
+        <div class="meta">Bachelor thesis · 2027 · ORAILIX, LIX, École polytechnique · supervised by Martin Gubri</div>
+        <h3>Which parts of the harness matter? Attacks on multi-agent LLM systems</h3>
+        <p>
+          A multi-agent system is several LLMs wired together by a harness: who
+          talks to whom, who sees which messages, how tools are called, what
+          happens when something errors. When such a system is attacked, how much
+          of its vulnerability is the models, and how much is the wiring?
+        </p>
+        <dl>
+          <dt>Plan</dt>
+          <dd>Add TAMAS, a benchmark of attacks on multi-agent systems, to the
+            group's MASEval library. Then vary one harness component at a time
+            (topology, message visibility, tool calling, error handling) across
+            models, and measure which of them decide how vulnerable the system is.</dd>
+          <dt>Status</dt>
+          <dd>Starting.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="project">
+      <div>
+        <div class="meta">2026 · independent project · Python, PyTorch</div>
+        <h3>Universality of MLPs through grokking on modular addition</h3>
+        <p>
+          <em>Grokking</em> is when a network that has long since memorized its
+          training set suddenly starts to generalize. Modular addition is the
+          textbook case. I asked whether networks that differ only in which
+          examples they were trained on end up with the <em>same</em> solution.
+        </p>
+        <dl>
+          <dt>Setup</dt>
+          <dd>8 MLPs at each of five widths (32 to 8192), same architecture and
+            same initialization, trained on addition mod 67. Pairwise comparisons
+            at dense checkpoints around the grok step: functional agreement, linear
+            CKA (how similar two layers' representations are), weight distance
+            after Git Re-Basin permutation alignment, and the
+            linear-mode-connectivity barrier (how much the loss rises on the
+            straight path between two aligned networks).</dd>
+          <dt>Finding</dt>
+          <dd>Behavioral sameness without representational sameness. After
+            grokking the networks agree on essentially the whole test set, yet
+            their hidden representations stay far apart, and a loss barrier
+            survives the best permutation alignment. This holds at every width.</dd>
+        </dl>
+      </div>
+      <figure>
+        <div class="bars">
+          <div class="bar">
+            <div class="label meta"><span>Functional agreement</span><span>≈ 1.0</span></div>
+            <div class="track"><div class="fill" style="--v:0.99"></div></div>
+          </div>
+          <div class="bar alt">
+            <div class="label meta"><span>Linear CKA, hidden layers</span><span>≈ 0.2</span></div>
+            <div class="track"><div class="fill" style="--v:0.2"></div></div>
+          </div>
+        </div>
+        <figcaption>Two independently trained networks, just after grokking, at
+          every width: they compute the same function, but their insides are
+          different.</figcaption>
+      </figure>
+    </section>
+
+    <section class="project">
+      <div>
+        <div class="meta">2026 · Partout, LIX, École polytechnique · supervised by Noam Zeilberger · Lean 4</div>
+        <h3>Formalizing free bifibrations in Lean 4</h3>
+        <p>
+          <a href="https://arxiv.org/abs/2511.07314"><i>The free bifibration on a functor</i></a>
+          (Clarke, Scherer, Zeilberger) describes free bifibrations through a
+          sequent calculus: a proof system whose derivations are the morphisms.
+          I formalized that calculus in Lean: formulas, derivations and
+          permutation equivalence as indexed inductive types, interpreted into an
+          arbitrary bifibration.
+        </p>
+        <dl>
+          <dt>Proved</dt>
+          <dd>The paper's Lemma 1.5: interpretation respects permutation
+            equivalence. And cut admissibility, stated against an independent
+            relational specification of cut.</dd>
+          <dt>Ported</dt>
+          <dd>The paper's focusing prover, from Haskell. In Lean it returns typed
+            derivations, so every proof it finds is checked against the calculus,
+            and the sequences it counts (checked against the OEIS) count
+            verified derivations.</dd>
+        </dl>
+      </div>
+      <figure>
+<pre><span class="c">/-- Cut admissibility, in the form the paper
+  states it: α : S ⇒_g T and β : T ⇒_h U
+  compose, over comp g h. -/</span>
+<span class="k">theorem</span> cut_total
+    (α : Derivation S g T)
+    (β : Derivation T h U) :
+    ∃ γ : Derivation S (comp g h) U,
+      Cut α β γ := <span class="k">by</span>
+  obtain ⟨k, γ, hc⟩ := cut_total_lr α β
+  cases hc.arrow_eq
+  exact ⟨γ, hc⟩</pre>
+        <figcaption>The statement of cut admissibility, from the formalization
+          (implicit arguments omitted).</figcaption>
+      </figure>
+    </section>
+
+    <section class="project" id="pioneer">
+      <div>
+        <div class="meta">2022 · Pioneer Academics · supervised by Frank Peiris, Kenyon College · grade A</div>
+        <h3>Maximal strains on an origami base</h3>
+        <p>
+          Modern origami models need hundreds of creases, and paper that can
+          take them. I modeled the physics of folding a sheet to compute the
+          maximal strain a crease pattern puts on the paper, so that you can tell,
+          before folding, whether a given sheet can carry a given model.
+        </p>
+        <p class="links"><a href="assets/maximal-strains-origami-base.pdf">Paper (PDF)</a></p>
+      </div>
+      <figure>
+        <img class="paper" src="assets/mosquito-strains.png" alt="Crease pattern of an origami mosquito with regions marked for the strain analysis" loading="lazy">
+        <figcaption>From the paper: my mosquito's crease pattern, marked up for
+          the strain analysis. <span class="legend-m">Red</span>: mountain,
+          <span class="legend-v">blue</span>: valley.</figcaption>
+      </figure>
+    </section>
+
+    <h2>Projects</h2>
+
+    <section class="project text-only" id="workbench">
+      <div>
+        <div class="meta">2026–now · TypeScript</div>
+        <h3>Origami workbench</h3>
+        <p>
+          A design tool covering the whole origami pipeline: crease pattern,
+          collapse, shaping folds, and tutorial diagrams generated from them.
+          Done so far: a crease pattern editor that checks the Maekawa and
+          Kawasaki conditions (the local rules a flat-foldable vertex must obey)
+          as you draw, computes the folded state with a valid layer order, or
+          says why none exists, and reads and writes FOLD files.
+        </p>
+      </div>
+    </section>
+
+    <section class="project text-only">
+      <div>
+        <div class="meta">2026–now · Python, JavaScript</div>
+        <h3>A to-do system in plain files</h3>
+        <p>
+          My whole life's admin, in Markdown: a workspace per area of life, a
+          <code>now.md</code> and a <code>future.md</code> list in each, a
+          calendar and a journal. A local web app sits on top, but the files stay
+          the source of truth, so editing them by hand shows up live. This site
+          is one of its tasks. The ideas behind it are in <a href="notes.html#archiving">Notes</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="project text-only">
+      <div>
+        <div class="meta">2025 · C++ · team of four</div>
+        <h3>en-passant, a chess engine</h3>
+        <p>
+          A UCI chess engine. My part: magic-bitboard move generation, alpha-beta
+          search with null-move pruning, transposition tables, and killer-move and
+          MVV-LVA move ordering.
+        </p>
+      </div>
+    </section>
+
+    <section class="project">
+      <div>
+        <div class="meta">C, Python</div>
+        <h3>Tic-tac-toe on a torus</h3>
+        <p>
+          Play 4×4 tic-tac-toe on (ℤ/4ℤ)²: the board wraps around at the edges,
+          like a torus. A line is any four cells <i>p</i>, <i>p</i>+<i>v</i>,
+          <i>p</i>+2<i>v</i>, <i>p</i>+3<i>v</i> for a step <i>v</i> of order 4,
+          which gives 24 lines, including "knight's move" lines of slope 2.
+          Minimax shows the first player has a forced win, and the program plays
+          it.
+        </p>
+      </div>
+      <figure>
+        <div class="torus" aria-label="A 4 by 4 board with a winning line of slope 2 that wraps around">
+          <span class="on">×</span><span></span><span class="on">×</span><span></span>
+          <span></span><span></span><span></span><span></span>
+          <span></span><span class="on">×</span><span></span><span class="on">×</span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <figcaption>A winning line: step (1, 2), wrapping around twice.</figcaption>
+      </figure>
+    </section>
+
+    <section class="project text-only">
+      <div>
+        <div class="meta">Haskell</div>
+        <h3>Lambek calculus</h3>
+        <p>A small natural-language interface built on the Lambek calculus, a
+          logic of grammatical types.</p>
+        <p class="links"><a href="https://github.com/a-alperen-sen/lambek-calculus">Code</a></p>
+      </div>
+    </section>
+
+    <section class="project text-only">
+      <div>
+        <div class="meta">Translation</div>
+        <h3>Kalda's physics handouts, in Turkish</h3>
+        <p>Jaan Kalda's olympiad handouts on kinematics, mechanics and
+          thermodynamics, translated into Turkish.</p>
+      </div>
+    </section>
+
+    <h2>How I got here</h2>
+
+    <ol class="timeline">
+      <li><span class="meta">2012</span>Start designing origami.</li>
+      <li><span class="meta">2018–2022</span>Train for the physics olympiad under Prof. R. V. Dimitrov: undergraduate physics and mathematics, about thirty hours a week outside school.</li>
+      <li class="major"><span class="meta">2021</span>Bronze medal, Turkish National Physics Olympiad.</li>
+      <li class="major"><span class="meta">2022</span>Research Science Institute (RSI) at MIT, one of about thirty international participants. Pioneer Academics research on origami strains.</li>
+      <li><span class="meta">2023, 2024</span>European Summer Program on Rationality (ESPR), Oxford.</li>
+      <li class="major"><span class="meta">2024</span>Start the Bachelor at École polytechnique.</li>
+      <li><span class="meta">2025</span>Excellence Scholarship of the École polytechnique Foundation. EXP summer workshop on collective intelligence, Czech Republic.</li>
+      <li><span class="meta">2026</span>Research with Noam Zeilberger on bifibrations in Lean; the grokking study.</li>
+      <li class="major"><span class="meta">2027</span>Bachelor thesis with Martin Gubri. Next: a master's.</li>
+    </ol>
+  </main>
+
+  <footer class="site">
+    <a href="./">← Home</a>
+    <span>Updated December 2026</span>
+  </footer>
+</body>
+</html>

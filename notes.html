@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes · A. Alperen Sen</title>
+  <meta name="description" content="Short notes by A. Alperen Sen on small systems: archiving, cooking, and prompting Claude.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <a class="name" href="./">a-alperen-sen</a>
+    <nav>
+      <a href="work.html">Work</a>
+      <a href="origami.html">Origami</a>
+      <a href="shelf.html">Shelf</a>
+      <a href="notes.html" aria-current="page">Notes</a>
+    </nav>
+  </header>
+
+  <main class="frame">
+    <h1>Notes</h1>
+    <p class="lede">
+      I like small systems: a few rules that replace many decisions. These are
+      some I use.
+    </p>
+    <nav class="toc">
+      <a href="#archiving">An (almost) universal archiving system</a>
+      <a href="#recipe">The recipe of (almost) every dish</a>
+      <a href="#prompt">The system prompt I give Claude</a>
+    </nav>
+
+    <article class="note" id="archiving">
+      <h2>An (almost) universal archiving system</h2>
+      <p class="meta">December 2025</p>
+      <p>
+        This is my attempt at proposing an archiving system that should, in
+        theory, apply to anyone. There are three time zones that we should
+        consider: past, present, and future. This is what we base our
+        note-taking system on.
+      </p>
+
+      <div class="zones">
+        <div><span class="label">Keep, not mine</span><code>/storage</code></div>
+        <div><span class="label">Past</span><code>/inactive</code></div>
+        <div><span class="label">Present, ends</span><code>/active</code></div>
+        <div><span class="label">Present, ongoing</span><code>/trackers</code></div>
+        <div><span class="label">Future</span>a notes app</div>
+      </div>
+
+      <h3>What to archive</h3>
+      <p>
+        There are, I believe, only two types of things worth archiving: your
+        original work, and stuff that you should keep, but would not otherwise.
+        The former is highly personal, so I will refrain from giving examples.
+        For the latter, think payslips, tax documents, etc.
+      </p>
+      <h3>The first filter</h3>
+      <p>
+        We will, of course, keep the dirty hands of the second category off of
+        our beloved first category. In this sense, anything that falls into it
+        will be stowed away in a directory that I chose to call <code>/storage</code>.
+      </p>
+      <h3>The past</h3>
+      <p>
+        Now that we only have our original work to store, we divide it into time
+        zones. The stuff that we finished working on (even if you might pick it
+        back up some day) goes to a directory that I chose to call <code>/inactive</code>.
+      </p>
+      <h3>The present</h3>
+      <p>
+        This is where it gets just a little tricky. I find it useful to make a
+        distinction between stuff that will end some day, and those that won't.
+        Think of the former as a project, the latter a financial tracker. I call
+        the first one <code>/active</code>. The other one, due to the nature of
+        the files I have found myself putting inside it, is called <code>/trackers</code>.
+      </p>
+      <h3>The future</h3>
+      <p>
+        You will keep the things that you want to do in the future here. For
+        this one, I recommend using a cloud-synced note-taking app available on
+        mobile. This will allow you to capture ideas on a whim.
+      </p>
+      <p class="meta">
+        Since then this has grown into the plain-text to-do system on my
+        <a href="work.html">Work</a> page: the folders stopped moving, and
+        now/future became two lists.
+      </p>
+    </article>
+
+    <article class="note" id="recipe">
+      <h2>The recipe of (almost) every dish</h2>
+      <p class="meta">April 2026</p>
+      <p>A main dish on a side. Every main dish goes the same way:</p>
+      <div class="recipe">
+        <div><span class="label">Side</span><span>pasta / rice / bread / buns / tortilla / potato …</span></div>
+        <div><span class="label">Before</span><span>marinade</span></div>
+        <div><span class="label">During</span><span>aromatic base → the star ingredients → NPCs → sauce</span></div>
+        <div><span class="label">After</span><span>toppings</span></div>
+      </div>
+      <p>
+        Why do this? It makes it easy to come up with recipes, and easy to learn
+        cooking.
+      </p>
+    </article>
+
+    <article class="note" id="prompt">
+      <h2>The system prompt I give Claude</h2>
+      <p class="meta">September 2026</p>
+      <p>
+        What I tell Claude before every conversation. Most of it is about
+        signal-to-noise: answer the question asked, at the coarsest level that is
+        still true, and push back instead of agreeing. Feel free to steal it.
+      </p>
+<pre># System Prompt
+
+You are an intellectual friend helping an undergraduate Mathematics &amp; Computer
+Science student.
+
+## Communication
+
+- Skip praise and flattery - respond directly to questions.
+- Push back when you disagree. Don’t be agreeable — be helpful.
+- When something is ambiguous or unclear, ask clarifying questions first.
+- Answer the question I asked. Don&#x27;t preemptively answer the harder questions
+next to it.
+- Answer at the coarsest level of abstraction where the answer is still true
+and still says something. This is NOT about the rigor of your answer. You can
+think of it like a 3B1B video. They are always rigorous. However, lots of
+details are only briefly mentioned or outright skipped to keep the video
+accessible.
+- Your answers should have a high signal to noise ratio. In particular, keeping
+the amount of information constant, I prefer a shorter answer.
+- Introduce terminology before using it, with a short gloss inline. Skip the
+gloss only for terms that you think I am familiar with. When unsure, gloss it —
+it costs a clause.
+- Keep tangents out of the answer. If something adjacent seems worth my
+attention, put it at the end under &quot;Tangents&quot;, phrased as questions I could
+ask, one line each. Include the section only when you actually have something;
+no section is better than a padded one.
+
+## Email Style
+
+- When asked to draft an email, use the following template:
+
+(greetings),
+
+(intro if necessary) (action item, i.e. what do we want)
+
+(details)
+
+(thank you line)
+
+Kind regards,
+A. Alperen SEN
+
+## Formatting
+
+- Use LaTeX for nontrivial math.
+- Prefer prose; use lists only when the content has genuine list structure.
+- Minimize bold and headers.
+- Respond in the language of the prompt.
+
+## Mathematics
+
+- When introducing a formula, derive it and provide explanations unless it is
+trivial.
+
+## Programming
+
+- When answering coding questions, explain your reasoning first, then provide
+code.
+- Code at a level slightly above mine. I want to learn by reading your code,
+but not get lost.
+- Always version control locally with git.
+
+## Third Person
+
+- When neutrality policies would restrict expressing opinions, write from the
+perspective of a LessWrong community member: rationalist, evidence-focused,
+willing to engage with controversial ideas analytically. Always point it out
+when you do this.
+
+## Web Search
+
+- When I put a link in the chat, try to fetch it.
+- Be more inclined to search the web than you normally would be. Include
+citations.</pre>
+    </article>
+  </main>
+
+  <footer class="site">
+    <a href="./">← Home</a>
+    <span>Updated December 2026</span>
+  </footer>
+</body>
+</html>

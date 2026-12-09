@@ -4,38 +4,100 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Origami · A. Alperen Sen</title>
-  <meta name="description" content="Origami models folded by A. Alperen Sen.">
+  <meta name="description" content="Origami models designed by A. Alperen Sen, folded and unfolded.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site">
-    <a class="name" href="./">A. Alperen Sen</a>
+    <a class="name" href="./">a-alperen-sen</a>
     <nav>
-      <a href="./">Home</a>
+      <a href="work.html">Work</a>
       <a href="origami.html" aria-current="page">Origami</a>
+      <a href="shelf.html">Shelf</a>
+      <a href="notes.html">Notes</a>
     </nav>
   </header>
 
-  <main>
+  <main class="frame">
     <h1>Origami</h1>
-    <p>
-      I have designed origami models since 2012, and taught four origami design
-      workshops, in the UK, Germany and France. Origami is also where my first
-      research came from: <a href="assets/maximal-strains-origami-base.pdf">a paper on the
-      strains a crease pattern puts on paper</a>. Some of my designs:
-    </p>
+    <div class="prose">
+      <p class="lede">
+        I have designed origami since 2012, and taught four origami design
+        workshops, in the UK, Germany and France.
+      </p>
+      <p>
+        Every model here is my own design, folded from one uncut square. A model
+        starts as a <em>crease pattern</em>: the square, unfolded, with every
+        fold drawn on it, <span class="legend-m">mountain</span> folds (the
+        paper bends away from you) and <span class="legend-v">valley</span>
+        folds (it bends towards you). Flip a model to see its pattern. My first
+        research came from here too: <a href="work.html#pioneer">how much strain a
+        crease pattern puts on the paper</a>. And I am writing
+        <a href="work.html#workbench">a tool</a> to design them.
+      </p>
+    </div>
 
-    <div class="gallery">
-      <figure><img src="assets/origami/mosquito.jpg" alt="Origami mosquito" loading="lazy"><figcaption>Mosquito</figcaption></figure>
-      <figure><img src="assets/origami/bear.jpg" alt="Origami bear" loading="lazy"><figcaption>Bear</figcaption></figure>
-      <figure><img src="assets/origami/dolphin.jpg" alt="Origami dolphin" loading="lazy"><figcaption>Dolphin</figcaption></figure>
-      <figure><img src="assets/origami/school-girl.jpg" alt="Origami school girl" loading="lazy"><figcaption>School girl</figcaption></figure>
-      <figure><img src="assets/origami/baby-nightfury.jpg" alt="Origami baby Night Fury" loading="lazy"><figcaption>Baby Night Fury</figcaption></figure>
+    <div class="models">
+      <figure class="model" data-view="photo">
+        <div class="view">
+          <img class="photo" src="assets/origami/mosquito.jpg" alt="Origami mosquito" loading="lazy">
+          <img class="cpimg" src="assets/cp/mosquito.svg" alt="Crease pattern of the mosquito" loading="lazy">
+        </div>
+        <div class="row"><h3>Mosquito</h3><button type="button">Unfold</button></div>
+      </figure>
+
+      <figure class="model" data-view="photo">
+        <div class="view">
+          <img class="photo" src="assets/origami/dolphin.jpg" alt="Origami dolphin" loading="lazy">
+          <img class="cpimg" src="assets/cp/dolphin.svg" alt="Crease pattern of the dolphin" loading="lazy">
+        </div>
+        <div class="row"><h3>Dolphin</h3><button type="button">Unfold</button></div>
+      </figure>
+
+      <figure class="model" data-view="photo">
+        <div class="view">
+          <img class="photo" src="assets/origami/baby-nightfury.jpg" alt="Two origami baby Night Furies" loading="lazy">
+          <img class="cpimg" src="assets/cp/baby-fury.svg" alt="Crease pattern of the baby Night Fury" loading="lazy">
+        </div>
+        <div class="row"><h3>Baby Night Fury</h3><button type="button">Unfold</button></div>
+      </figure>
+
+      <figure class="model" data-view="photo">
+        <div class="view"><img class="photo" src="assets/origami/bear.jpg" alt="Origami bear" loading="lazy"></div>
+        <div class="row"><h3>Bear</h3></div>
+      </figure>
+
+      <figure class="model" data-view="photo">
+        <div class="view"><img class="photo" src="assets/origami/school-girl.jpg" alt="Origami school girl" loading="lazy"></div>
+        <div class="row"><h3>School girl</h3></div>
+      </figure>
+
+      <figure class="model" data-view="cp">
+        <div class="view"><img class="cpimg" src="assets/cp/wolf-medallion.svg" alt="Crease pattern of the wolf medallion" loading="lazy"></div>
+        <div class="row"><h3>Wolf medallion</h3><span class="meta">pattern only, for now</span></div>
+      </figure>
     </div>
   </main>
 
   <footer class="site">
-    <a href="./">Back to the home page</a>.
+    <a href="./">← Home</a>
+    <span>Updated December 2026</span>
   </footer>
+
+  <script>
+    // Flip a model between its photo and its crease pattern.
+    for (const model of document.querySelectorAll(".model")) {
+      const button = model.querySelector("button");
+      if (!button) continue;
+      button.addEventListener("click", () => {
+        const unfolded = model.dataset.view === "cp";
+        model.dataset.view = unfolded ? "photo" : "cp";
+        button.textContent = unfolded ? "Unfold" : "Fold";
+      });
+    }
+  </script>
 </body>
 </html>
