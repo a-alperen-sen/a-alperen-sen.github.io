@@ -7,9 +7,10 @@ For every <name>.ori in the given folder this writes
 
 - assets/cp/<name>.svg: a standalone picture of the pattern. It carries its own
   colors, dark mode included, so it works in an <img> (the origami page).
-- assets/cp/patterns.js: every pattern as data, for the home page, which picks
-  the origami of the day and draws it with the page's CSS, so its lines can
-  animate. A plain <script> rather than JSON, so it loads from file:// too.
+- assets/cp/patterns.js: the patterns that have a photo (a folded version, in
+  assets/origami/), as data, for the home page, which picks the origami of the
+  day and draws it with the page's CSS, so its lines can animate. A plain
+  <script> rather than JSON, so it loads from file:// too.
 
 Oriedita colors: RED_1 is a mountain fold, BLUE_2 a valley fold, BLACK_0 the
 paper's edge. Anything else (auxiliary lines) is skipped.
@@ -25,6 +26,8 @@ SIZE = 400  # patterns are scaled into [0, SIZE]^2
 
 # Display names; a file not listed here is named after its stem.
 TITLES = {"baby-fury": "Baby Night Fury", "wolf-medallion": "Wolf medallion"}
+# Photos named differently from their .ori file.
+PHOTOS = {"baby-fury": "baby-nightfury"}
 
 STANDALONE_STYLE = """
   line { stroke-linecap: round; }
@@ -84,6 +87,10 @@ def main(folder):
     for ori in sorted(Path(folder).glob("*.ori")):
         segs = load(ori)
         (out / f"{ori.stem}.svg").write_text(standalone(segs))
+        photo = SITE / "assets" / "origami" / f"{PHOTOS.get(ori.stem, ori.stem)}.jpg"
+        if not photo.exists():
+            print(f"{ori.stem}: {len(segs)} lines, no photo: not on the home page")
+            continue
         patterns.append({
             "name": ori.stem,
             "title": TITLES.get(ori.stem, ori.stem.replace("-", " ").capitalize()),
