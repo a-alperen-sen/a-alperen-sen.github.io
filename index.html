@@ -5,14 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A. Alperen Sen</title>
   <meta name="description" content="A. Alperen Sen: mathematics and computer science at École polytechnique. Research in AI safety and formal methods, origami design, and things I enjoyed.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+  <!-- shared: written by tools/head.py -->
+  <link rel="icon" href="assets/icon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A. Alperen Sen">
+  <meta property="og:description" content="A. Alperen Sen: mathematics and computer science at École polytechnique. Research in AI safety and formal methods, origami design, and things I enjoyed.">
+  <meta property="og:url" content="https://a-alperen-sen.github.io/">
+  <meta property="og:image" content="https://a-alperen-sen.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /shared -->
 </head>
 <body>
   <header class="site">
-    <a class="name" href="./">a-alperen-sen</a>
+    <a class="name" href="./">A. Alperen <span class="sc">Sen</span></a>
     <nav>
       <a href="work.html">Work</a>
       <a href="origami.html">Origami</a>
@@ -28,7 +36,7 @@
         AI safety and formal proofs, and I design origami.
       </p>
       <p class="now">
-        <b>Now</b> starting my bachelor thesis on attacks against multi-agent LLM
+        <b>Now</b> <span class="when">December 2026</span> Starting my bachelor thesis on attacks against multi-agent LLM
         systems, applying to master's programs, and building a tool for designing
         origami.
       </p>
@@ -42,33 +50,26 @@
     </div>
 
     <figure class="cp-wrap">
-      <svg class="cp" viewBox="-6 -6 412 412" role="img" aria-label="Crease pattern of one of my origami designs"></svg>
+      <svg class="cp" viewBox="-6 -6 412 412" role="img" aria-label="Crease pattern of my origami mosquito"></svg>
       <noscript><img class="cp" src="assets/cp/mosquito.svg" alt="Crease pattern of my origami mosquito"></noscript>
       <figcaption class="cp-caption meta">
-        Origami of the day: my <span id="cp-title">mosquito</span>, unfolded.
-        <span class="legend-m">Mountain</span> and <span class="legend-v">valley</span> folds.
-        <a id="cp-link" href="origami.html">See it on the origami page →</a>
+        My mosquito, unfolded: <span class="legend-m">mountain</span> and
+        <span class="legend-v">valley</span> folds. <a href="origami.html#mosquito">Folded →</a>
       </figcaption>
     </figure>
   </main>
 
   <footer class="site">
-    <span>A. Alperen Sen</span>
-    <span>Updated December 2026</span>
+    <span>A. Alperen <span class="sc">Sen</span></span>
   </footer>
   <script src="assets/cp/patterns.js"></script>
   <script>
-    // Origami of the day: the day of the year, mod the number of patterns.
-    // Everyone sees the same one on a given day, and it changes at midnight.
+    // Draw the hero's crease pattern, line by line (style.css animates them in).
+    // The data has every design with a photo; an "origami of the day" would pick
+    // patterns[dayOfYear % patterns.length] instead (see README, Ideas).
     (function () {
-      const patterns = window.PATTERNS;
-      if (!patterns || !patterns.length) return;
-      const now = new Date();
-      // Counted in UTC so a daylight-saving change can't make a day 23 hours.
-      const day = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())
-                            - Date.UTC(now.getFullYear(), 0, 1)) / 86400000);
-      const p = patterns[day % patterns.length];
-
+      const p = (window.PATTERNS || []).find((p) => p.name === "mosquito");
+      if (!p) return;
       const svg = document.querySelector("svg.cp");
       const ns = "http://www.w3.org/2000/svg";
       for (const [kind, x1, y1, x2, y2, delay] of p.lines) {
@@ -79,9 +80,6 @@
         line.style.setProperty("--d", delay + "s");
         svg.appendChild(line);
       }
-      svg.setAttribute("aria-label", "Crease pattern of my origami " + p.title.toLowerCase());
-      document.getElementById("cp-title").textContent = p.title.toLowerCase();
-      document.getElementById("cp-link").href = "origami.html#" + p.name;
     })();
   </script>
 </body>

@@ -6,26 +6,35 @@ tells GitHub Pages to serve the files as they are. To be published as the repo
 
 ## Pages
 
-- `index.html`: welcome, with the origami of the day: crease pattern number (day of the year mod
-  the number of patterns), drawn in from the centre.
+- `index.html`: welcome, with the mosquito's crease pattern drawing itself in, from the centre.
 - `work.html`: the professional page. A timeline on top, each entry linking to its write-up below
-  (`#thesis`, `#mlp`, …) or outside; then research and projects in more depth than the CV.
-- `origami.html`: my designs; the ones with an `.ori` file flip between photo and crease pattern.
-  Only patterns with a photo are in the home page's rotation.
-- `shelf.html`: what I read, watched and played, by year, from the journal's consume tags
-  (`#books`, `#movies`, `#series`, …). Not from `leisure/`: those lists are what I want to get to.
-- `style.css`: shared; colors are CSS variables, redefined for dark mode.
+  (`#thesis`, `#mlp`, …), its code on GitHub, or outside; then research and projects in depth.
+- `origami.html`: one row per design, the model folded next to its crease pattern.
+- `shelf.html`: what I read, watched and played, by year and kind, from the journal's consume
+  tags (`#books`, `#movies`, `#series`, …). Not from `leisure/`: those lists are what I want to
+  get to.
+- `style.css`: shared; colors are CSS variables, redefined for dark mode. `.sc` is small caps, for
+  my surname wherever it appears.
+
+## Tools
+
+- `python3 tools/ori2svg.py ../origami`: from the `.ori` files, writes `assets/cp/*.svg` (origami
+  page) and `assets/cp/patterns.js` (the home page draws the mosquito from it).
+- `python3 tools/head.py`: rewrites the shared part of every page's `<head>` (fonts, icons, link
+  preview tags, from the page's title and description). Run it after adding a page or changing a
+  title.
+- `sh tools/render.sh`: renders `tools/og.html` to `assets/og.png` (the picture shown when the
+  link is shared) and `tools/icon.html` to the favicons. Needs firefox and ImageMagick.
 
 ## Keeping it current
 
 - CV: `make site` in `cv/` copies `cv.pdf` to `assets/cv.pdf`. Don't edit it here.
 - Work: research, projects and honors follow `cv/cv.typ`; update both.
-- Crease patterns: `python3 tools/ori2svg.py ../origami` writes `assets/cp/*.svg` (origami page)
-  and `assets/cp/patterns.js` (home page) from the `.ori` files. A new `.ori` joins the rotation
-  once you rerun it; give it a card in `origami.html` with `id` = its file name.
-- Photos: resized to 1000px from `origami/photos` (`magick in.jpg -resize '1000x1000>' -strip -quality 82 out.jpg`).
-- Shelf is copied by hand from the journal; the "Now" line on the home page too.
-- Bump "Updated …" in the footers.
+- The "Now" line on the home page carries its month: update both together.
+- Shelf: copied by hand from the journal.
+- Photos: resized to 1000px from `origami/photos`
+  (`magick in.jpg -resize '1000x1000>' -strip -quality 82 out.jpg`).
+- Fonts are self-hosted (`assets/fonts/`, OFL), so visitors' browsers never contact Google.
 
 ## Preview
 
@@ -33,12 +42,16 @@ tells GitHub Pages to serve the files as they are. To be published as the repo
 python3 -m http.server -d . 8000   # http://localhost:8000
 ```
 
+## Ideas
+
+- Origami of the day: the home page draws a different design each day,
+  `patterns[dayOfYear % patterns.length]` (commit 0797aa9 had it working). `patterns.js`
+  already holds every design that has a photo. Worth it once there are more of them.
+- A Notes page (removed for now, in commit c994662): pick what goes on it.
+
 ## Open questions
 
-- Notes page: removed for now (in git history, commit c994662); pick what goes on it later.
-- ESPR: the journal's programs table says 2022, the CV says 2023 and 2024.
-- Publish the code of mlp-universality, bifibration and digital-origami, then link it.
-- MLP figures: regenerate and add the cross-width trajectories to `work.html`.
-- Origami: photos of the wolf medallion and the other models in `origami/models.md`.
+- Origami: photos without the burned-in captions; a photo of the wolf medallion; patterns for the
+  bear and the school girl; the other models in `origami/models.md`.
 - LinkedIn? A photo of me?
 - Once live: uncomment the website line in `cv/cv.typ`.

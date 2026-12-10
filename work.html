@@ -5,14 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Work · A. Alperen Sen</title>
   <meta name="description" content="Research and projects of A. Alperen Sen: AI safety, the science of deep learning, formal proofs in Lean, origami.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+  <!-- shared: written by tools/head.py -->
+  <link rel="icon" href="assets/icon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Work · A. Alperen Sen">
+  <meta property="og:description" content="Research and projects of A. Alperen Sen: AI safety, the science of deep learning, formal proofs in Lean, origami.">
+  <meta property="og:url" content="https://a-alperen-sen.github.io/work.html">
+  <meta property="og:image" content="https://a-alperen-sen.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /shared -->
 </head>
 <body>
   <header class="site">
-    <a class="name" href="./">a-alperen-sen</a>
+    <a class="name" href="./">A. Alperen <span class="sc">Sen</span></a>
     <nav>
       <a href="work.html" aria-current="page">Work</a>
       <a href="origami.html">Origami</a>
@@ -23,8 +31,8 @@
   <main class="frame">
     <h1>Work</h1>
     <p class="lede">
-      I am in the third year of the Bachelor of Science in Mathematics &amp;
-      Computer Science at École polytechnique (2024–2027). My research so far
+      I study in the Bachelor of Science in Mathematics &amp; Computer Science
+      at École polytechnique (2024–2027). My research so far
       has gone in three directions: what neural networks actually learn,
       proofs checked by a computer, and, lately, how LLM agents fail under attack.
     </p>
@@ -45,16 +53,16 @@
       <li class="major">
         <span class="year">2026</span>
         <div><strong>Research with Noam Zeilberger</strong>, formalizing free bifibrations in Lean.
-          <a class="more" href="#bifibration">Formalization</a></div>
+          <a class="more" href="#bifibration">Formalization</a> <a class="more" href="https://github.com/a-alperen-sen/free-bifibrations">Code</a></div>
         <div><strong>Grokking study</strong>: do networks trained on different data learn the same thing?
-          <a class="more" href="#mlp">Results</a></div>
+          <a class="more" href="#mlp">Results</a> <a class="more" href="https://github.com/a-alperen-sen/mlp-universality">Code</a></div>
         <div>Start building an <strong>origami design tool</strong> and a <strong>to-do system in plain files</strong>.
-          <a class="more" href="#workbench">Workbench</a> <a class="more" href="#todo">To-do system</a></div>
+          <a class="more" href="#workbench">Workbench</a> <a class="more" href="https://github.com/a-alperen-sen/origami-workbench">Code</a> <a class="more" href="#todo">To-do system</a></div>
       </li>
       <li>
         <span class="year">2025</span>
         <div><strong>Excellence Scholarship</strong> of the École polytechnique Foundation.</div>
-        <div><strong>en-passant</strong>, a chess engine, in a team of four. <a class="more" href="#en-passant">Engine</a></div>
+        <div><strong>en-passant</strong>, a chess engine, in a team of four. <a class="more" href="#en-passant">Engine</a> <a class="more" href="https://github.com/a-alperen-sen/en-passant">Code</a></div>
         <div><strong>EXP</strong> summer workshop on collective intelligence, Czech Republic.</div>
       </li>
       <li class="major">
@@ -137,6 +145,7 @@
             their hidden representations stay far apart, and a loss barrier
             survives the best permutation alignment. This holds at every width.</dd>
         </dl>
+        <p class="links"><a href="https://github.com/a-alperen-sen/mlp-universality">Code</a></p>
       </div>
       <figure>
         <div class="bars">
@@ -178,6 +187,7 @@
             and the sequences it counts (checked against the OEIS) count
             verified derivations.</dd>
         </dl>
+        <p class="links"><a href="https://github.com/a-alperen-sen/free-bifibrations">Code</a></p>
       </div>
       <figure>
 <pre><span class="c">/-- Cut admissibility, in the form the paper
@@ -230,6 +240,7 @@
           as you draw, computes the folded state with a valid layer order, or
           says why none exists, and reads and writes FOLD files.
         </p>
+        <p class="links"><a href="https://github.com/a-alperen-sen/origami-workbench">Code</a></p>
       </div>
     </section>
 
@@ -256,6 +267,7 @@
           search with null-move pruning, transposition tables, and killer-move and
           MVV-LVA move ordering.
         </p>
+        <p class="links"><a href="https://github.com/a-alperen-sen/en-passant">Code</a></p>
       </div>
     </section>
 
@@ -271,6 +283,7 @@
           Minimax shows the first player has a forced win, and the program plays
           it.
         </p>
+        <p class="links"><a href="https://github.com/a-alperen-sen/toroidal-tic-tac-toe">Code</a></p>
       </div>
       <figure>
         <div class="torus" aria-label="A 4 by 4 board with a winning line of slope 2 that wraps around">
@@ -306,7 +319,6 @@
 
   <footer class="site">
     <a href="./">← Home</a>
-    <span>Updated December 2026</span>
   </footer>
 </body>
 </html>

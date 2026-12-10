@@ -37,6 +37,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.sc { font-variant-caps: small-caps; }
+
 a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 
@@ -120,6 +122,7 @@ pre .k { color: var(--accent); }
 }
 .home h1 { margin-top: 0; }
 .home .now { margin: 1.5rem 0 2.2rem; color: var(--muted); font-size: 1.05rem; }
+.home .now .when { font-family: var(--mono); font-size: 0.75rem; margin-right: 0.3rem; }
 .home .now b { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-right: 0.4rem; }
 
 
@@ -198,31 +201,48 @@ figcaption { font-size: 0.92rem; color: var(--muted); margin-top: 0.6rem; line-h
 
 /* ---------- Origami ---------- */
 
-.models { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.6rem; margin-top: 2rem; }
-.model .view { position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: var(--card); border: 1px solid var(--rule); }
-.model .view > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.35s; }
-.model .view .cpimg { object-fit: contain; padding: 6%; opacity: 0; }
-.model[data-view="cp"] .view .cpimg { opacity: 1; }
-.model[data-view="cp"] .view .photo { opacity: 0; }
-.model .row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.6rem; }
-.model h3 { font-size: 1.15rem; margin: 0; }
-.model button {
-  font: inherit; font-family: var(--mono); font-size: 0.75rem;
-  background: none; border: 1px solid var(--rule); color: var(--muted);
-  border-radius: 99px; padding: 0.2rem 0.7rem; cursor: pointer;
+/* One row per design: its name, then the model folded and its crease pattern,
+   side by side and the same size, so one can be read against the other. */
+.designs { margin-top: 3rem; }
+.design {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  padding: 2rem 0;
+  border-top: 1px solid var(--rule);
 }
-.model button:hover { border-color: var(--accent); color: var(--accent); }
+.design h2 {
+  margin: 0; padding-top: 0.2rem;
+  font-family: var(--serif); font-size: 1.5rem; font-weight: 500;
+  text-transform: none; letter-spacing: 0; color: var(--fg);
+}
+.design h2::after { content: none; }
+.design img, .design .missing div {
+  width: 100%; aspect-ratio: 1; display: block; border-radius: 6px;
+  border: 1px solid var(--rule);
+}
+.design img { object-fit: cover; }
+.design .cp-box img { object-fit: contain; padding: 6%; background: var(--card); }
+.design .missing div {
+  display: grid; place-items: center;
+  border-style: dashed; color: var(--muted);
+  font-family: var(--mono); font-size: 0.78rem;
+}
+.design figcaption { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
 
 /* ---------- Shelf ---------- */
 
-/* A log by year: the year in the left column, what I got to in the right. */
+/* A log by year: the year on the left; on the right, what I got to, grouped
+   by kind, each kind named once. */
 .log { max-width: 48rem; }
 .log section { display: grid; grid-template-columns: 7rem 1fr; gap: 1.5rem; padding: 1.4rem 0; border-top: 1px solid var(--rule); }
-.log h2.year { margin: 0; align-self: start; padding-top: 0.2rem; font-size: 0.85rem; text-transform: none; letter-spacing: 0; color: var(--accent); }
+.log h2.year { margin: 0; align-self: start; padding-top: 0.15rem; font-size: 0.85rem; text-transform: none; letter-spacing: 0; color: var(--accent); }
 .log h2.year::after { content: none; }
-.log ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
-.log li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.8rem; line-height: 1.4; }
-.log .kind { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding-top: 0.25rem; }
+.log .groups { display: grid; gap: 1.2rem; }
+.log h3.kind { font-family: var(--mono); font-size: 0.72rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 0 0 0.35rem; }
+.log ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; }
+.log li { line-height: 1.4; }
 .log .by { color: var(--muted); font-size: 0.95rem; }
 .log blockquote { margin: 0.5rem 0 0.3rem; padding-left: 0.9rem; border-left: 2px solid var(--valley); color: var(--muted); font-style: italic; font-size: 1rem; }
 
@@ -235,7 +255,8 @@ figcaption { font-size: 0.92rem; color: var(--muted); margin-top: 0.6rem; line-h
   .cp-caption { text-align: center; }
   .project { grid-template-columns: 1fr; gap: 1.4rem; }
   .log section { grid-template-columns: 1fr; gap: 0.6rem; }
-  .log li { grid-template-columns: 1fr; gap: 0; }
+  .design { grid-template-columns: 1fr 1fr; gap: 0.8rem; padding: 1.5rem 0; }
+  .design h2 { grid-column: 1 / -1; }
   .timeline li { grid-template-columns: 3rem 1fr; column-gap: 0.8rem; }
   .timeline li::before { left: 3.4rem; }
   .timeline li::after { left: calc(3.4rem - 4px); }
