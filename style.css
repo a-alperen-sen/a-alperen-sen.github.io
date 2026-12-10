@@ -122,21 +122,6 @@ pre .k { color: var(--accent); }
 .home .now { margin: 1.5rem 0 2.2rem; color: var(--muted); font-size: 1.05rem; }
 .home .now b { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-right: 0.4rem; }
 
-.doors { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
-.door {
-  display: block;
-  padding: 1rem 1.1rem;
-  background: var(--card);
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  color: var(--fg);
-  text-decoration: none;
-  transition: border-color 0.15s, transform 0.15s;
-}
-.door:hover { border-color: var(--accent); transform: translateY(-2px); }
-.door strong { display: block; font-weight: 500; font-size: 1.2rem; }
-.door strong::after { content: " →"; color: var(--accent); }
-.door span { font-size: 0.95rem; color: var(--muted); line-height: 1.4; display: block; margin-top: 0.2rem; }
 
 .contact { margin-top: 1.6rem; font-family: var(--mono); font-size: 0.82rem; display: flex; gap: 1.2rem; flex-wrap: wrap; }
 
@@ -248,7 +233,6 @@ article.note h3 { font-size: 1.15rem; margin-top: 1.8rem; }
   .home { grid-template-columns: 1fr; gap: 1.5rem; min-height: 0; margin-top: 1.5rem; }
   .home .cp-wrap { order: -1; max-width: 18rem; margin: 0 auto; width: 100%; }
   .cp-caption { text-align: center; }
-  .doors { grid-template-columns: 1fr; }
   .project { grid-template-columns: 1fr; gap: 1.4rem; }
   .recipe div { grid-template-columns: 1fr; gap: 0.2rem; }
 }

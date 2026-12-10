@@ -6,7 +6,8 @@ tells GitHub Pages to serve the files as they are. To be published as the repo
 
 ## Pages
 
-- `index.html`: welcome. The mosquito's crease pattern draws itself in; links to the rest.
+- `index.html`: welcome, with the origami of the day: crease pattern number (day of the year mod
+  the number of patterns), drawn in from the centre.
 - `work.html`: the professional page. Research and projects in more depth than the CV, a timeline.
 - `origami.html`: my designs; the ones with an `.ori` file flip between photo and crease pattern.
 - `shelf.html`: what I enjoyed (from `leisure/*/README.md`), learning resources, programs.
@@ -17,9 +18,9 @@ tells GitHub Pages to serve the files as they are. To be published as the repo
 
 - CV: `make site` in `cv/` copies `cv.pdf` to `assets/cv.pdf`. Don't edit it here.
 - Work: research, projects and honors follow `cv/cv.typ`; update both.
-- Crease patterns: `python3 tools/ori2svg.py ../origami` writes `assets/cp/*.svg` from the `.ori`
-  files and refreshes the inline mosquito in `index.html` (between `<!-- cp:mosquito -->` and
-  `<!-- /cp -->`).
+- Crease patterns: `python3 tools/ori2svg.py ../origami` writes `assets/cp/*.svg` (origami page)
+  and `assets/cp/patterns.js` (home page) from the `.ori` files. A new `.ori` joins the rotation
+  once you rerun it; give it a card in `origami.html` with `id` = its file name.
 - Photos: resized to 1000px from `origami/photos` (`magick in.jpg -resize '1000x1000>' -strip -quality 82 out.jpg`).
 - Shelf and notes are copied by hand from their lists; the "Now" line on the home page too.
 - Bump "Updated …" in the footers.
