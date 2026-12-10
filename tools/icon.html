@@ -1,18 +1,14 @@
 <!doctype html>
-<!-- The favicon: an A on paper, 512x512. Rendered to assets/icon-*.png by tools/render.sh. -->
+<!-- The favicon: a plain A. Rendered black on white, which tools/render.sh turns
+     into the A's shape, filled with the accent, on a transparent background. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <style>
-    html, body { margin: 0; width: 512px; height: 512px; overflow: hidden; background: transparent; }
-    div {
-      width: 512px; height: 512px; border-radius: 96px; box-sizing: border-box;
-      background: #faf8f3; border: 14px solid #b4441c;
-      display: grid; place-items: center;
-      font: 500 400px/1 "Newsreader", serif; color: #b4441c;
-      padding-top: 36px;
-    }
+    html, body { margin: 0; width: 512px; height: 512px; overflow: hidden; background: #fff; }
+    div { width: 512px; height: 512px; display: grid; place-items: center;
+          font: 500 520px/1 "Newsreader", serif; color: #000; padding-top: 40px; box-sizing: border-box; }
   </style>
 </head>
 <body><div>A</div></body>

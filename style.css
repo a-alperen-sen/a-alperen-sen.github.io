@@ -144,7 +144,6 @@ pre .k { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   .cp line { animation: none; stroke-dashoffset: 0; }
 }
-.cp-caption { margin-top: 0.6rem; text-align: right; }
 .legend-m { color: var(--accent); }
 .legend-v { color: var(--valley); }
 
@@ -203,18 +202,18 @@ figcaption { font-size: 0.92rem; color: var(--muted); margin-top: 0.6rem; line-h
 
 /* One row per design: its name, then the model folded and its crease pattern,
    side by side and the same size, so one can be read against the other. */
-.designs { margin-top: 3rem; }
+.designs { margin-top: 3rem; max-width: 52rem; }
 .design {
   display: grid;
-  grid-template-columns: 13rem minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(8rem, 1fr) 15rem 15rem;
   gap: 1.5rem;
   align-items: start;
-  padding: 2rem 0;
+  padding: 1.5rem 0;
   border-top: 1px solid var(--rule);
 }
 .design h2 {
   margin: 0; padding-top: 0.2rem;
-  font-family: var(--serif); font-size: 1.5rem; font-weight: 500;
+  font-family: var(--serif); font-size: 1.3rem; font-weight: 500;
   text-transform: none; letter-spacing: 0; color: var(--fg);
 }
 .design h2::after { content: none; }
@@ -233,18 +232,15 @@ figcaption { font-size: 0.92rem; color: var(--muted); margin-top: 0.6rem; line-h
 
 /* ---------- Shelf ---------- */
 
-/* A log by year: the year on the left; on the right, what I got to, grouped
-   by kind, each kind named once. */
-.log { max-width: 48rem; }
-.log section { display: grid; grid-template-columns: 7rem 1fr; gap: 1.5rem; padding: 1.4rem 0; border-top: 1px solid var(--rule); }
-.log h2.year { margin: 0; align-self: start; padding-top: 0.15rem; font-size: 0.85rem; text-transform: none; letter-spacing: 0; color: var(--accent); }
-.log h2.year::after { content: none; }
-.log .groups { display: grid; gap: 1.2rem; }
-.log h3.kind { font-family: var(--mono); font-size: 0.72rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 0 0 0.35rem; }
-.log ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; }
-.log li { line-height: 1.4; }
-.log .by { color: var(--muted); font-size: 0.95rem; }
-.log blockquote { margin: 0.5rem 0 0.3rem; padding-left: 0.9rem; border-left: 2px solid var(--valley); color: var(--muted); font-style: italic; font-size: 1rem; }
+/* A section per kind; the links on top jump to one. */
+.kinds { display: flex; flex-wrap: wrap; gap: 0.4rem 1.3rem; font-family: var(--mono); font-size: 0.82rem; margin-bottom: 1rem; }
+.kinds a { color: var(--muted); text-decoration: none; }
+.kinds a:hover { color: var(--accent); }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0 3rem; }
+.shelf section { scroll-margin-top: 1rem; }
+.shelf h2 { margin: 2.5rem 0 0.8rem; }
+.shelf ul { list-style: none; padding: 0; margin: 0; }
+.shelf li { padding: 0.3rem 0; line-height: 1.35; }
 
 /* ---------- Small screens ---------- */
 
@@ -252,10 +248,9 @@ figcaption { font-size: 0.92rem; color: var(--muted); margin-top: 0.6rem; line-h
   body { font-size: 1.06rem; }
   .home { grid-template-columns: 1fr; gap: 1.5rem; min-height: 0; margin-top: 1.5rem; }
   .home .cp-wrap { order: -1; max-width: 18rem; margin: 0 auto; width: 100%; }
-  .cp-caption { text-align: center; }
+
   .project { grid-template-columns: 1fr; gap: 1.4rem; }
-  .log section { grid-template-columns: 1fr; gap: 0.6rem; }
-  .design { grid-template-columns: 1fr 1fr; gap: 0.8rem; padding: 1.5rem 0; }
+  .design { grid-template-columns: 1fr 1fr; gap: 0.8rem; padding: 1.2rem 0; }
   .design h2 { grid-column: 1 / -1; }
   .timeline li { grid-template-columns: 3rem 1fr; column-gap: 0.8rem; }
   .timeline li::before { left: 3.4rem; }
