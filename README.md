@@ -12,7 +12,7 @@ tells GitHub Pages to serve the files as they are. To be published as the repo
   (`#thesis`, `#mlp`, …), its code on GitHub, or outside; then research and projects in depth.
 - `origami.html`: one row per design, the model folded next to its crease pattern.
 - `shelf.html`: what I enjoyed, a section per kind (films, series, books, …), titles only,
-  alphabetical (ignoring a leading "The", "A" or "An"); from the journal's consume tags (`#books`, `#movies`, `#series`, …). Not from
+  strictly alphabetical (a leading "The" counts); from the journal's consume tags (`#books`, `#movies`, `#series`, …). Not from
   `leisure/`: those lists are what I want to get to.
 - `style.css`: shared; colors are CSS variables, redefined for dark mode. `.sc` is small caps, for
   my surname wherever it appears.
