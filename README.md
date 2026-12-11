@@ -11,8 +11,8 @@ tells GitHub Pages to serve the files as they are. To be published as the repo
 - `work.html`: the professional page. A timeline on top, each entry linking to its write-up below
   (`#thesis`, `#mlp`, …), its code on GitHub, or outside; then research and projects in depth.
 - `origami.html`: one row per design, the model folded next to its crease pattern.
-- `shelf.html`: what I enjoyed, a section per kind (films, series, books, …), titles only, newest
-  first; from the journal's consume tags (`#books`, `#movies`, `#series`, …). Not from
+- `shelf.html`: what I enjoyed, a section per kind (films, series, books, …), titles only,
+  alphabetical (ignoring a leading "The", "A" or "An"); from the journal's consume tags (`#books`, `#movies`, `#series`, …). Not from
   `leisure/`: those lists are what I want to get to.
 - `style.css`: shared; colors are CSS variables, redefined for dark mode. `.sc` is small caps, for
   my surname wherever it appears.
