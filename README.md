@@ -30,8 +30,8 @@ tells GitHub Pages to serve the files as they are. To be published as the repo
 
 ## Keeping it current
 
-- CV: `make site` in `cv/` publishes it: copies `cv.pdf` to `assets/cv.pdf`, commits, pushes.
-  Don't edit it here.
+- CV: not here. The `cv` repo publishes it at https://a-alperen-sen.github.io/cv/ on every
+  push; the pages link there.
 - Work: research, projects and honors follow `cv/cv.typ`; update both.
 - The "Now" line on the home page carries its month: update both together.
 - Shelf: copied by hand from the journal.
@@ -58,4 +58,3 @@ python3 -m http.server -d . 8000   # http://localhost:8000
 - Origami: photos without the burned-in captions; a photo of the wolf medallion; patterns for the
   bear and the school girl; the other models in `origami/models.md`.
 - LinkedIn? A photo of me?
-- Once live: uncomment the website line in `cv/cv.typ`.
