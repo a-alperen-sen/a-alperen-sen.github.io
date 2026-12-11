@@ -30,7 +30,8 @@ tells GitHub Pages to serve the files as they are. To be published as the repo
 
 ## Keeping it current
 
-- CV: `make site` in `cv/` copies `cv.pdf` to `assets/cv.pdf`. Don't edit it here.
+- CV: `make site` in `cv/` publishes it: copies `cv.pdf` to `assets/cv.pdf`, commits, pushes.
+  Don't edit it here.
 - Work: research, projects and honors follow `cv/cv.typ`; update both.
 - The "Now" line on the home page carries its month: update both together.
 - Shelf: copied by hand from the journal.
